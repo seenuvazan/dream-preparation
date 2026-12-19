@@ -1,18 +1,23 @@
 class Solution {
+
     public boolean isPrefixString(String s, String[] words) {
-        StringBuilder sb = new StringBuilder();
-
+        int i = 0;
+        int n = s.length();
         for (String word : words) {
-            sb.append(word);
-
-            if (sb.length() == s.length()) {
-                return sb.toString().equals(s);
+            for (int j = 0; j < word.length(); j++) {
+                if (i < n && word.charAt(j) == s.charAt(i)) {
+                    ++i;
+                } else {
+                    // s ended early or the current character does not match
+                    return false;
+                }
             }
-            if (sb.length() > s.length()) {
-                return false;
+            if (i == n) {
+                // The prefix condition is satisfied
+                return true;
             }
         }
-
+        // s still has characters left after all words have been traversed
         return false;
     }
 }
